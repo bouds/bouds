@@ -1,0 +1,136 @@
+{
+  "version": "1.0.0",
+  "hdri": {
+    "sunset": "/assets/hdri/belfast_sunset_puresky_1k.hdr"
+  },
+  "textures": {
+    "asphalt_02": {
+      "albedo": "/assets/textures/asphalt_02/asphalt_02_diff_1k.jpg",
+      "normal": "/assets/textures/asphalt_02/asphalt_02_nor_gl_1k.jpg",
+      "arm": "/assets/textures/asphalt_02/asphalt_02_arm_1k.jpg"
+    },
+    "brown_mud_leaves_01": {
+      "albedo": "/assets/textures/brown_mud_leaves_01/brown_mud_leaves_01_diff_1k.jpg",
+      "normal": "/assets/textures/brown_mud_leaves_01/brown_mud_leaves_01_nor_gl_1k.jpg",
+      "arm": "/assets/textures/brown_mud_leaves_01/brown_mud_leaves_01_arm_1k.jpg"
+    },
+    "box_profile_metal_sheet": {
+      "albedo": "/assets/textures/box_profile_metal_sheet/box_profile_metal_sheet_diff_1k.jpg",
+      "normal": "/assets/textures/box_profile_metal_sheet/box_profile_metal_sheet_nor_gl_1k.jpg",
+      "arm": "/assets/textures/box_profile_metal_sheet/box_profile_metal_sheet_arm_1k.jpg"
+    },
+    "concrete_layers_02": {
+      "albedo": "/assets/textures/concrete_layers_02/concrete_layers_02_diff_1k.jpg",
+      "normal": "/assets/textures/concrete_layers_02/concrete_layers_02_nor_gl_1k.jpg",
+      "arm": "/assets/textures/concrete_layers_02/concrete_layers_02_arm_1k.jpg"
+    },
+    "brown_planks_03": {
+      "albedo": "/assets/textures/brown_planks_03/brown_planks_03_diff_1k.jpg",
+      "normal": "/assets/textures/brown_planks_03/brown_planks_03_nor_gl_1k.jpg",
+      "arm": "/assets/textures/brown_planks_03/brown_planks_03_arm_1k.jpg"
+    },
+    "aerial_grass_rock": {
+      "albedo": "/assets/textures/aerial_grass_rock/aerial_grass_rock_diff_1k.jpg",
+      "normal": "/assets/textures/aerial_grass_rock/aerial_grass_rock_nor_gl_1k.jpg",
+      "arm": "/assets/textures/aerial_grass_rock/aerial_grass_rock_arm_1k.jpg"
+    },
+    "brick_wall_006": {
+      "albedo": "/assets/textures/brick_wall_006/brick_wall_006_diff_1k.jpg",
+      "normal": "/assets/textures/brick_wall_006/brick_wall_006_nor_gl_1k.jpg",
+      "arm": "/assets/textures/brick_wall_006/brick_wall_006_arm_1k.jpg"
+    },
+    "bark_willow_02": {
+      "albedo": "/assets/textures/bark_willow_02/bark_willow_02_diff_1k.jpg",
+      "normal": "/assets/textures/bark_willow_02/bark_willow_02_nor_gl_1k.jpg",
+      "arm": "/assets/textures/bark_willow_02/bark_willow_02_arm_1k.jpg"
+    }
+  },
+  "models": {
+    "bolt_action_rifle_7_62": "/assets/models/polyhaven/bolt_action_rifle_7_62/bolt_action_rifle_7_62_1k.gltf",
+    "service_pistol": "/assets/models/polyhaven/service_pistol/service_pistol_1k.gltf",
+    "concrete_road_barrier": "/assets/models/polyhaven/concrete_road_barrier/concrete_road_barrier_1k.gltf",
+    "stick_grenade": "/assets/models/polyhaven/stick_grenade/stick_grenade_1k.gltf",
+    "ammo_box": "/assets/models/polyhaven/ammo_box/ammo_box_1k.gltf",
+    "old_tyre": "/assets/models/polyhaven/old_tyre/old_tyre_1k.gltf",
+    "concrete_road_barrier_02": "/assets/models/polyhaven/concrete_road_barrier_02/concrete_road_barrier_02_1k.gltf",
+    "covered_car": "/assets/models/polyhaven/covered_car/covered_car_1k.gltf",
+    "cement_bag": "/assets/models/polyhaven/cement_bag/cement_bag_1k.gltf",
+    "Barrel_01": "/assets/models/polyhaven/Barrel_01/Barrel_01_1k.gltf",
+    "stone_fire_pit": "/assets/models/polyhaven/stone_fire_pit/stone_fire_pit_1k.gltf",
+    "old_military_crate": "/assets/models/polyhaven/old_military_crate/old_military_crate_1k.gltf",
+    "steel_frame_shelves_01": "/assets/models/polyhaven/steel_frame_shelves_01/steel_frame_shelves_01_1k.gltf",
+    "Barrel_02": "/assets/models/polyhaven/Barrel_02/Barrel_02_1k.gltf",
+    "barrel_stove": "/assets/models/polyhaven/barrel_stove/barrel_stove_1k.gltf",
+    "wooden_military_crate": "/assets/models/polyhaven/wooden_military_crate/wooden_military_crate_1k.gltf",
+    "wooden_crate_01": "/assets/models/polyhaven/wooden_crate_01/wooden_crate_01_1k.gltf",
+    "portable_generator": "/assets/models/polyhaven/portable_generator/portable_generator_1k.gltf",
+    "metal_jerrycan_green": "/assets/models/polyhaven/metal_jerrycan_green/metal_jerrycan_green_1k.gltf",
+    "medical_box": "/assets/models/polyhaven/medical_box/medical_box_1k.gltf",
+    "WoodenTable_01": "/assets/models/polyhaven/WoodenTable_01/WoodenTable_01_1k.gltf",
+    "old_bed_frame": "/assets/models/polyhaven/old_bed_frame/old_bed_frame_1k.gltf",
+    "Lantern_01": "/assets/models/polyhaven/Lantern_01/Lantern_01_1k.gltf",
+    "WoodenChair_01": "/assets/models/polyhaven/WoodenChair_01/WoodenChair_01_1k.gltf",
+    "Sofa_01": "/assets/models/polyhaven/Sofa_01/Sofa_01_1k.gltf",
+    "folding_wooden_stool": "/assets/models/polyhaven/folding_wooden_stool/folding_wooden_stool_1k.gltf",
+    "wooden_ladder": "/assets/models/polyhaven/wooden_ladder/wooden_ladder_1k.gltf",
+    "wooden_picnic_table": "/assets/models/polyhaven/wooden_picnic_table/wooden_picnic_table_1k.gltf",
+    "rock_moss_set_01": "/assets/models/polyhaven/rock_moss_set_01/rock_moss_set_01_1k.gltf"
+  },
+  "characters": {
+    "soldier": "/assets/models/characters/Soldier.glb",
+    "survivor_female": "/assets/models/characters/Michelle.glb",
+    "survivor_male": "/assets/models/characters/SurvivorMale.glb",
+    "zombie": {
+      "model": "/assets/models/characters/zombie.glb",
+      "albedo": "/assets/models/characters/zombie_diff_2k.png",
+      "normal": "/assets/models/characters/zombie_norm_2k.png"
+    }
+  },
+  "weapons": {
+    "pistol": {
+      "model": "/assets/models/polyhaven/service_pistol/service_pistol_1k.gltf"
+    },
+    "rifle": {
+      "model": "/assets/models/weapons/m4a1/m4a1.glb",
+      "albedo": "/assets/models/weapons/m4a1/baseColor.png",
+      "normal": "/assets/models/weapons/m4a1/normal.png",
+      "roughness": "/assets/models/weapons/m4a1/roughness.png",
+      "metallic": "/assets/models/weapons/m4a1/metallic.png"
+    },
+    "machinegun": {
+      "model": "/assets/models/weapons/ak/ak.glb",
+      "albedo": "/assets/models/weapons/ak/baseColor.png",
+      "normal": "/assets/models/weapons/ak/normal.png",
+      "roughness": "/assets/models/weapons/ak/roughness.png",
+      "metallic": "/assets/models/weapons/ak/metallic.png"
+    },
+    "grenade": {
+      "model": "/assets/models/polyhaven/stick_grenade/stick_grenade_1k.gltf"
+    }
+  },
+  "audio": {
+    "pistol_fire": "/assets/audio/pistol_fire.ogg",
+    "pistol_mag_in": "/assets/audio/pistol_mag_in.ogg",
+    "pistol_mag_out": "/assets/audio/pistol_mag_out.ogg",
+    "pistol_slide_back": "/assets/audio/pistol_slide_back.ogg",
+    "pistol_slide_forward": "/assets/audio/pistol_slide_forward.ogg",
+    "rifle_fire": "/assets/audio/rifle_fire.wav",
+    "rifle_bolt_back": "/assets/audio/rifle_bolt_back.wav",
+    "rifle_bolt_forward": "/assets/audio/rifle_bolt_forward.wav",
+    "heavy_fire": "/assets/audio/heavy_fire.ogg",
+    "range_ambience": "/assets/audio/range_ambience.ogg",
+    "empty_click": "/assets/audio/empty_click.ogg",
+    "buy": "/assets/audio/buy.ogg",
+    "wood_break": "/assets/audio/wood_break.ogg",
+    "footstep_player": "/assets/audio/footstep_player.ogg",
+    "footstep_zombie": "/assets/audio/footstep_zombie.ogg",
+    "zombie_groan_1": "/assets/audio/zombie_groan_1.mp3",
+    "zombie_groan_2": "/assets/audio/zombie_groan_2.mp3",
+    "zombie_groan_3": "/assets/audio/zombie_groan_3.mp3",
+    "zombie_groan_4": "/assets/audio/zombie_groan_4.mp3",
+    "zombie_groan_5": "/assets/audio/zombie_groan_5.mp3",
+    "zombie_attack_1": "/assets/audio/zombie_attack_1.mp3",
+    "zombie_attack_2": "/assets/audio/zombie_attack_2.mp3",
+    "zombie_attack_3": "/assets/audio/zombie_attack_3.mp3"
+  }
+}

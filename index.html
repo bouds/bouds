@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OUTPOST DAWN — First-Person 3D Zombie Base Defense &amp; Survival</title>
+    <meta
+      name="description"
+      content="Photorealistic first-person 3D Zombie Base Defense & Survival game set in a fortified post-apocalyptic survivor camp with allied AI defenders, wave combat, and full English/Thai localization."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121619'/%3E%3Cpath d='M16 5l9 18H7z' fill='%23e09f3e'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main id="app-root">
+      <!-- WebGL Viewport -->
+      <canvas id="game-canvas" aria-label="3D Game Viewport"></canvas>
+
+      <!-- Subtle Damage / Breach Screen Edge Effect -->
+      <div id="breach-vignette" class="breach-vignette" aria-hidden="true"></div>
+      <div id="flash-overlay" class="flash-overlay" aria-hidden="true"></div>
+
+      <!-- Global Language Switch (Always accessible on Menu, Pause, and HUD) -->
+      <div id="lang-switcher" class="lang-switcher" role="group" aria-label="Language selection">
+        <button id="btn-lang-en" class="lang-btn active" type="button" data-lang="en">EN</button>
+        <button id="btn-lang-th" class="lang-btn" type="button" data-lang="th">ไทย</button>
+      </div>
+
+      <!-- Asset Loading Overlay -->
+      <section id="loading-screen" class="overlay-screen loading-screen" aria-live="polite">
+        <div class="loading-panel">
+          <p class="eyebrow" data-i18n="loading.sector">SECTOR 04 // FORTIFIED SURVIVOR COMPOUND</p>
+          <h1 class="game-title" data-i18n="game.title">OUTPOST DAWN</h1>
+          <p class="loading-subtitle" data-i18n="game.subtitle">
+            FIRST-PERSON ZOMBIE BASE DEFENSE &amp; SURVIVAL
+          </p>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+            <div id="loading-bar-fill" class="progress-fill"></div>
+          </div>
+          <div class="loading-meta">
+            <span id="loading-status-text" data-i18n="loading.initializing">
+              Streaming PBR models, HDRI lighting &amp; spatial audio...
+            </span>
+            <span id="loading-percent-text">0%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Start / Pause Briefing Screen -->
+      <section id="menu-screen" class="overlay-screen menu-screen hidden">
+        <div class="menu-panel">
+          <header class="menu-header">
+            <p class="eyebrow" data-i18n="menu.location">BLACKPINE VALLEY // SURVIVOR OUTPOST</p>
+            <h2 class="menu-heading" data-i18n="game.title">OUTPOST DAWN</h2>
+            <p id="menu-desc" class="menu-desc" data-i18n="menu.briefing">
+              Hold the fortified perimeter alongside eight allied defenders. Climb elevated guard
+              platforms and watchtowers, repel incoming undead waves, protect the camp's shared
+              defenses, and resupply at physical quartermaster stations between assaults.
+            </p>
+          </header>
+
+          <div class="controls-grid">
+            <div class="control-item">
+              <kbd>W A S D</kbd>
+              <span data-i18n="ctrl.move">Move &amp; Climb Platforms</span>
+            </div>
+            <div class="control-item">
+              <kbd>SHIFT</kbd> / <kbd>SPACE</kbd>
+              <span data-i18n="ctrl.sprint">Sprint / Jump</span>
+            </div>
+            <div class="control-item">
+              <kbd>LMB</kbd> / <kbd>RMB</kbd>
+              <span data-i18n="ctrl.fire">Fire / Aim Down Sights</span>
+            </div>
+            <div class="control-item">
+              <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>
+              <span data-i18n="ctrl.weapons">Pistol / Assault Rifle / Machine Gun</span>
+            </div>
+            <div class="control-item">
+              <kbd>R</kbd> / <kbd>G</kbd>
+              <span data-i18n="ctrl.reloadGrenade">Reload / Throw Frag Grenade</span>
+            </div>
+            <div class="control-item">
+              <kbd>E</kbd> / <kbd>F</kbd>
+              <span data-i18n="ctrl.interactSkip">Use Supply Station / Skip Prep Phase</span>
+            </div>
+          </div>
+
+          <div class="menu-actions">
+            <button id="btn-deploy" class="primary-action-btn" type="button">
+              <span id="btn-deploy-label" data-i18n="menu.deploy">ENTER OUTPOST</span>
+            </button>
+            <button id="btn-audio-toggle" class="secondary-action-btn" type="button">
+              <span id="btn-audio-label" data-i18n="menu.soundOn">AUDIO: ON</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active In-Game Tactical HUD -->
+      <section id="hud-root" class="hud-root hidden" aria-label="Tactical Heads-Up Display">
+        <!-- Top Bar: Shared Camp Integrity + Wave & Preparation Clock -->
+        <header class="hud-top">
+          <div class="camp-health-card">
+            <div class="camp-health-header">
+              <span class="hud-label" data-i18n="hud.campIntegrity">CAMP PERIMETER INTEGRITY</span>
+              <span id="hud-camp-hp-text" class="camp-hp-numbers">5,000 / 5,000</span>
+            </div>
+            <div class="camp-hp-track">
+              <div id="hud-camp-hp-delayed" class="camp-hp-delayed"></div>
+              <div id="hud-camp-hp-fill" class="camp-hp-fill"></div>
+            </div>
+            <div id="hud-breach-alert" class="breach-alert hidden">
+              <span id="hud-breach-sector" data-i18n="hud.perimeterUnderAttack">
+                PERIMETER BARRICADES UNDER ATTACK
+              </span>
+            </div>
+          </div>
+
+          <div class="wave-status-card">
+            <div class="wave-row">
+              <span id="hud-wave-badge" class="wave-badge">WAVE 01</span>
+              <span id="hud-phase-label" class="phase-label">COMBAT ASSAULT</span>
+            </div>
+            <div class="wave-metrics">
+              <div id="hud-hostiles-box" class="metric-block">
+                <span class="hud-sublabel" data-i18n="hud.hostiles">HOSTILES</span>
+                <strong id="hud-hostiles-count" class="metric-value">0</strong>
+              </div>
+              <div id="hud-allies-box" class="metric-block">
+                <span class="hud-sublabel" data-i18n="hud.defenders">DEFENDERS</span>
+                <strong id="hud-allies-count" class="metric-value">8</strong>
+              </div>
+              <div id="hud-prep-timer-box" class="metric-block prep-timer-block hidden">
+                <span class="hud-sublabel" data-i18n="hud.prepTime">PREP TIME</span>
+                <strong id="hud-prep-clock" class="metric-value amber">03:00</strong>
+              </div>
+            </div>
+            <button id="btn-skip-prep" class="skip-prep-btn hidden" type="button">
+              <span data-i18n="hud.skipPrep">[F] START NEXT WAVE NOW</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Center Reticle & Hitmarker -->
+        <div id="crosshair-root" class="crosshair-root" aria-hidden="true">
+          <div id="crosshair-lines" class="crosshair-lines">
+            <span class="ch-line ch-top"></span>
+            <span class="ch-line ch-right"></span>
+            <span class="ch-line ch-bottom"></span>
+            <span class="ch-line ch-left"></span>
+            <span class="ch-dot"></span>
+          </div>
+          <div id="hitmarker" class="hitmarker">
+            <span class="hm-leg hm-1"></span>
+            <span class="hm-leg hm-2"></span>
+            <span class="hm-leg hm-3"></span>
+            <span class="hm-leg hm-4"></span>
+          </div>
+        </div>
+
+        <!-- World-Space Waypoint Indicators for Physical Supply Stations -->
+        <div id="waypoint-container" class="waypoint-container" aria-hidden="true"></div>
+
+        <!-- Center Wave / Notification Banner -->
+        <div id="hud-banner" class="hud-banner hidden" aria-live="polite">
+          <p id="hud-banner-title" class="banner-title"></p>
+          <p id="hud-banner-sub" class="banner-sub"></p>
+        </div>
+
+        <!-- Proximity Interaction Prompt (Physical Supply Station) -->
+        <div id="interact-prompt" class="interact-prompt hidden">
+          <div class="interact-title-row">
+            <kbd>E</kbd>
+            <strong id="interact-station-name">NORTH QUARTERMASTER ARMORY</strong>
+          </div>
+          <p id="interact-station-hint" class="interact-hint">
+            Open Supply Requisition — Ammunition &amp; Frag Grenades
+          </p>
+        </div>
+
+        <!-- Radio / Survivor Activity Feed (Bottom Left) -->
+        <div class="hud-bottom-left">
+          <div class="funds-card">
+            <span class="hud-sublabel" data-i18n="hud.funds">CAMP FUNDS</span>
+            <strong id="hud-money-value" class="money-value">$250</strong>
+          </div>
+          <div id="hud-radio-feed" class="radio-feed" aria-live="polite"></div>
+        </div>
+
+        <!-- Weapon, Ammunition & Grenades Panel (Bottom Right) -->
+        <div class="hud-bottom-right">
+          <div class="weapon-slots" role="list">
+            <div id="slot-1" class="weapon-slot active" role="listitem">
+              <span class="slot-key">1</span>
+              <span class="slot-name" data-i18n="weapon.pistolShort">PISTOL</span>
+            </div>
+            <div id="slot-2" class="weapon-slot" role="listitem">
+              <span class="slot-key">2</span>
+              <span class="slot-name" data-i18n="weapon.rifleShort">RIFLE</span>
+            </div>
+            <div id="slot-3" class="weapon-slot" role="listitem">
+              <span class="slot-key">3</span>
+              <span class="slot-name" data-i18n="weapon.mgShort">MACHINE GUN</span>
+            </div>
+          </div>
+
+          <div class="ammo-panel">
+            <div class="ammo-main">
+              <div class="weapon-meta">
+                <strong id="hud-weapon-name" class="weapon-title">9MM SERVICE PISTOL</strong>
+                <span id="hud-fire-mode" class="weapon-caliber">SEMI-AUTO // 9×19MM</span>
+              </div>
+              <div class="ammo-counter">
+                <span id="hud-ammo-mag" class="ammo-mag">15</span>
+                <span class="ammo-sep">/</span>
+                <span id="hud-ammo-reserve" class="ammo-reserve">90</span>
+              </div>
+            </div>
+
+            <div class="ordnance-row">
+              <div class="grenade-readout">
+                <kbd>G</kbd>
+                <span data-i18n="hud.fragGrenades">FRAG GRENADES:</span>
+                <strong id="hud-grenade-count">3</strong>
+              </div>
+              <span id="hud-reload-hint" class="reload-hint hidden" data-i18n="hud.lowAmmo">
+                [R] RELOAD
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Physical Supply Station Requisition Modal (Only opens when standing at a Supply Station!) -->
+      <section id="supply-modal" class="overlay-screen supply-modal hidden" role="dialog" aria-modal="true">
+        <div class="supply-panel">
+          <header class="supply-header">
+            <div>
+              <p class="eyebrow" data-i18n="shop.eyebrow">PHYSICAL SUPPLY STATION REQUISITION</p>
+              <h3 id="shop-station-title" class="shop-title">QUARTERMASTER ARMORY</h3>
+            </div>
+            <div class="shop-header-right">
+              <div class="shop-balance">
+                <span data-i18n="hud.funds">CAMP FUNDS</span>
+                <strong id="shop-money-value">$250</strong>
+              </div>
+              <button id="btn-close-shop" class="close-shop-btn" type="button">
+                <span data-i18n="shop.close">[ESC / E] RESUME</span>
+              </button>
+            </div>
+          </header>
+
+          <div id="shop-items-grid" class="shop-items-grid">
+            <!-- Populated dynamically with localized items, current reserves, and instant purchase buttons -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Game Over Screen (When Shared Camp Health reaches 0) -->
+      <section id="gameover-screen" class="overlay-screen gameover-screen hidden">
+        <div class="gameover-panel">
+          <p class="eyebrow crimson" data-i18n="gameover.eyebrow">PERIMETER BREACHED // OUTPOST LOST</p>
+          <h2 class="gameover-title" data-i18n="gameover.title">THE CAMP HAS FALLEN</h2>
+          <p id="gameover-summary" class="gameover-summary"></p>
+          <div class="gameover-stats">
+            <div class="stat-tile">
+              <span data-i18n="gameover.wavesSurvived">WAVES CLEARED</span>
+              <strong id="stat-waves">0</strong>
+            </div>
+            <div class="stat-tile">
+              <span data-i18n="gameover.zombiesEliminated">ZOMBIES ELIMINATED</span>
+              <strong id="stat-kills">0</strong>
+            </div>
+            <div class="stat-tile">
+              <span data-i18n="gameover.headshots">HEADSHOTS</span>
+              <strong id="stat-headshots">0</strong>
+            </div>
+          </div>
+          <button id="btn-restart" class="primary-action-btn" type="button">
+            <span data-i18n="gameover.restart">REBUILD &amp; DEFEND AGAIN</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
